@@ -37,7 +37,7 @@ Put in a tape and hit play - recording will auto-start when video appears (after
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `--region X Y W H` | Full screen | Watch only a specific area (useful if OBS preview is in a corner) |
+| `--region X Y W H` | Full screen | Watch only a specific area (use `pick_region.py` to find coordinates) |
 | `--duration` | 5.0 | Seconds of continuous static before stopping |
 | `--resume-duration` | 2.0 | Seconds of video before auto-resuming after static |
 | `--saturation` | 0.15 | How strict the static detection is (lower = stricter) |
@@ -76,11 +76,34 @@ python vhs_static_watcher.py --no-stop --verbose
 
 ## Finding Your Region Coordinates
 
-On Windows, you can use a tool like **Snipping Tool** or **PowerToys** to see pixel coordinates. Or:
+To watch only the OBS preview (recommended for accuracy), you need the screen coordinates of that area. Use the included helper:
 
-1. Run with `--verbose` and `--no-stop` first
-2. Use full screen - it works fine and is simpler
-3. The script downscales for processing, so full screen is still fast
+### Using pick_region.py
+
+1. **Install PyAutoGUI** (only needed for this helper):
+   ```bash
+   pip install pyautogui
+   ```
+
+2. **Run the helper:**
+   ```bash
+   python pick_region.py
+   ```
+
+3. **Follow the prompts:**
+   - Move your mouse to the **top-left corner** of the OBS preview area, then press Enter
+   - Move your mouse to the **bottom-right corner** of the OBS preview area, then press Enter
+
+4. **Copy the output** and use it with the watcher:
+   ```bash
+   python vhs_static_watcher.py --region 100 100 640 480
+   ```
+   (Use the exact numbers printed by pick_region.py)
+
+### Alternatives
+
+- Use full screen — it works fine and is simpler; the script downscales for processing
+- Use **PowerToys Screen Ruler** or **Snipping Tool** to manually find pixel coordinates
 
 ## Troubleshooting
 
